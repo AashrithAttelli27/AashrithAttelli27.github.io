@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="520" viewBox="0 0 620 520" role="img" aria-labelledby="title desc">
+  <title id="title">A connected computer system</title>
+  <desc id="desc">An original diagram connecting logic gates, processor, memory, and software with circuit traces.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#c5cec6"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="620" height="520" fill="#e8ece3"/>
+  <rect x="0" y="0" width="620" height="520" fill="url(#grid)"/>
+  <rect x="22" y="22" width="576" height="476" rx="2" fill="none" stroke="#aab9af"/>
+  <g fill="none" stroke="#859a8c" stroke-width="3">
+    <path d="M148 146H226V215H260M148 170H210V239H260M359 228H418V146H468M359 252H436V170H468M310 301V350H168V386M334 301V368H468V386"/>
+    <path d="M88 285H190V264H260M359 276H500V310H548" stroke-dasharray="5 6"/>
+  </g>
+  <g fill="#f6f4ed" stroke="#172b35" stroke-width="2">
+    <rect x="64" y="104" width="105" height="89" rx="3"/>
+    <rect x="451" y="104" width="105" height="89" rx="3"/>
+    <rect x="91" y="369" width="150" height="70" rx="3"/>
+    <rect x="394" y="369" width="150" height="70" rx="3"/>
+  </g>
+  <g stroke="#172b35" stroke-width="2" fill="none">
+    <path d="M86 129H105V165H86M105 129C147 129 147 165 105 165M137 147H151M78 138H94M78 156H94"/>
+    <path d="M469 125H538V138H469ZM469 146H538V159H469ZM469 167H538V177H469Z"/>
+  </g>
+  <g fill="#172b35"><rect x="252" y="207" width="115" height="102" rx="4"/>
+    <rect x="275" y="230" width="69" height="56" rx="1" fill="none" stroke="#c9dbcb"/>
+    <path d="M268 195V207M288 195V207M308 195V207M328 195V207M348 195V207M268 309V321M288 309V321M308 309V321M328 309V321M348 309V321M240 223H252M240 243H252M240 263H252M240 283H252M367 223H379M367 243H379M367 263H379M367 283H379" stroke="#172b35" stroke-width="4"/>
+  </g>
+  <g fill="#b3422e"><circle cx="226" cy="146" r="5"/><circle cx="418" cy="146" r="5"/><circle cx="310" cy="350" r="5"/><circle cx="436" cy="252" r="5"/></g>
+  <g fill="#172b35" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="310" y="264" font-size="15" fill="#f6f4ed" letter-spacing="2">CPU</text>
+    <text x="116" y="222" font-size="11" letter-spacing="2">LOGIC</text>
+    <text x="503" y="222" font-size="11" letter-spacing="2">MEMORY</text>
+    <text x="166" y="410" font-size="14">&lt; software /&gt;</text>
+    <text x="469" y="410" font-size="14">input → output</text>
+    <text x="310" y="66" font-size="10" letter-spacing="3">A VIEW BENEATH THE SURFACE</text>
+    <text x="310" y="474" font-size="9" letter-spacing="2">HARDWARE · SYSTEMS · SOFTWARE</text>
+  </g>
+</svg>

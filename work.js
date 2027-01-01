@@ -10,12 +10,12 @@ const projects = [
       "OpenMP",
       "CUDA"
     ],
-    "summary": "I implemented the CPU solver and benchmark harness. On a 2.9-million-row system, median solve time dropped from 1,166 s on one thread to 109 s on 64.",
-    "lead": "For a finite element simulation, getting a fast answer is only useful if the answer still satisfies the original equations. I built the CPU solvers and the tools we used to check that.",
+    "summary": "I contributed to every stage of our CPU and GPU solver project. On a 2.9-million-row system, median solve time fell from 1,166 s on one CPU thread to 109 s on 64.",
+    "lead": "Our four-person team built a sparse solver for finite element simulations. I contributed to every part of the project, from matrix reordering and sparse kernels to the CPU and GPU solvers, correctness checks and performance analysis.",
     "sections": [
       [
-        "My part of the solver",
-        "I implemented conjugate gradient and Jacobi-preconditioned conjugate gradient in C++. I plugged in serial and OpenMP matrix-vector products, wrote the benchmarking driver, and plotted the results. My teammates built the sparse kernels, matrix reordering and GPU solver."
+        "Building and testing the solver",
+        "I worked with my teammates on the sparse matrix operations and CUDA solver. In C++, I implemented conjugate gradient with and without Jacobi preconditioning and integrated serial and OpenMP matrix-vector products. I also wrote the benchmark driver and plotted the results across all three backends."
       ],
       [
         "A fair timing comparison",
@@ -45,12 +45,12 @@ const projects = [
         "109.19 s"
       ],
       [
-        "Team GPU solver",
+        "GPU solver",
         "13.42 s"
       ]
     ],
     "caption": "Five solves per backend. All 15 met a relative residual tolerance of 10⁻⁸. Times exclude loading, setup and verification.",
-    "role": "Four-person team · CPU solver and benchmarks",
+    "role": "Four-person team · CPU and GPU solvers",
     "links": [
       [
         "CPU solver",

@@ -12,6 +12,19 @@ const graph = (rows,unit='')=>{
     '<div class="measure"><span>'+name+'</span><div><i class="'+(highlight?'highlight':'')+'" style="width:'+100*v/max+'%"></i></div><b>'+format(v)+unit+'</b></div>').join('')+'</div>'
 }
 const exhibits = {
+ cache:exhibit('What changes under contention?','8 threads · five-run medians · Intel i7-9750H',['Uniform keys','One hot key','p99 latency'],i=>{
+   if(i===2) return result(graph([['1 shard',99.78],['16 shards',23.93,true]],' µs'),
+     'Uniform workload. One operation in 32 was timed. Each bar shows the median of the five runs’ 99th-percentile latencies.')
+   const rates=i?[1.10,1.33]:[0.71,4.68]
+   return result(graph([['1 shard',rates[0]],['16 shards',rates[1],true]],' M/s'),
+     'Millions of operations per second. '+(i?'Most requests still compete for the same lock.':'Independent keys can update different recency lists at the same time.'))
+ }),
+ stepvm:exhibit('Inside the second loop iteration','Sum of squares · execution trace',['Multiply','Add','Store'],i=>
+   result(flow([['Step',[27,28,29][i]],['Stack after',['1, 4','5','Empty'][i],true],['Sum',[1,1,5][i]]]),
+     ['The top two operands are both 2. Multiplying leaves 4 above the previous sum of 1.','Adding 1 and 4 leaves 5 on the stack. The variable still holds 1.','The store pops 5 into sum. Undo restores the old value of 1 and pushes 5 back onto the stack.'][i])),
+ queue:exhibit('What if the return is sent twice?','Local demo · one unit, three borrowers',['Requested','Returned','Retried'],i=>
+   result(flow([['Holder',i?'Lin':'Ada',true],['Waiting',i?'Sam':'Lin, Sam'],['Events',i?5:3]]),
+    ['Ada holds the only scope. Two borrowers are waiting in ticket order.','Ada returns the scope. The same transaction promotes Lin and records both changes.','The retry receives the original receipt. Lin keeps the scope and the event count stays at five.'][i])),
  cnn:exhibit('Where the time goes','RTL simulation + calculated timing',['Engine cycles','Serial transfer'],i=>i?
    result(graph([['UART packet',68.49],['Inference',0.7832,true]],' ms'),'Calculated for 789 bytes at 115,200 baud and a 100 MHz engine. The input link takes about 87 times as long as classification.'):
    result(graph([['Load input tiles',62400,true],['Other work',15923]]),'Gathering data accounts for 79.7% of the 78,323 simulated cycles. Serial transfer is outside this count.')),

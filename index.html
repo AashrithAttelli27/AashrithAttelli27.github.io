@@ -27,7 +27,7 @@
 <div class="copy">
 <p class="eyebrow"><i></i> Electrical &amp; Computer Engineering</p>
 <h1>Aashrith Attelli<span>.</span></h1>
-<p class="intro">I study <strong>unified inference serving</strong> at UT Austin. I also build parallel solvers and design processor and accelerator hardware.</p>
+<p class="intro">I study <strong>unified inference serving</strong> at UT Austin. I also work on parallel computing, systems software and processor design.</p>
 <div class="links"><a href="https://github.com/AashrithAttelli27" class="button"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/aashrith-attelli/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a></div>
 </div>
 <div class="diagram"><img src="art/chip.webp" width="690" height="445" fetchpriority="high" alt="Exploded technical illustration of a processor package, substrate and pin array"></div>
@@ -50,6 +50,18 @@
 <a class="card" href="#project/cnn" aria-haspopup="dialog">
 <img src="art/array.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
 <div class="meta"><div class="category">Hardware project</div><h3>FPGA CNN Accelerator</h3><p>I built a digit classifier on a Basys 3 FPGA. Loading inputs took 80% of the inference cycles, even with 64 multiply-accumulate units working in parallel.</p><div class="tags"><span>Verilog</span><span>FPGA</span><span>Python</span></div></div>
+</a>
+<a class="card software" href="#project/cache" aria-haspopup="dialog">
+<img src="art/shards.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
+<div class="meta"><div class="category">Concurrency</div><h3>ShardCache</h3><p>How much does splitting a lock help? Eight workers handled 4.68 million operations per second on uniform traffic, but only 1.33 million when one key dominated.</p><div class="tags"><span>C++17</span><span>Threads</span><span>CMake</span></div></div>
+</a>
+<a class="card software" href="#project/stepvm" aria-haspopup="dialog">
+<img src="art/bytecode.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
+<div class="meta"><div class="category">Interactive debugger</div><h3>StepVM</h3><p>Pause a program inside a loop, inspect its stack, then undo a multiplication or a variable assignment. The debugger runs entirely in the browser.</p><div class="tags"><span>JavaScript</span><span>Compilers</span><span>Bytecode</span></div></div>
+</a>
+<a class="card software" href="#project/queue" aria-haspopup="dialog">
+<img src="art/tickets.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
+<div class="meta"><div class="category">Transactional API</div><h3>Equipment Queue</h3><p>Thirty-two borrowers race for one oscilloscope. One gets it, the rest wait in order, and a repeated return cannot advance the line twice.</p><div class="tags"><span>Python</span><span>SQLite</span><span>HTTP</span></div></div>
 </a>
 </div>
 <noscript><p>Enable JavaScript for the interactive case studies, or <a class="textlink" href="resume.html">read the resume</a>.</p></noscript>

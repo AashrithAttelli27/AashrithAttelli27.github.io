@@ -164,3 +164,14 @@ article p{text-wrap:pretty}
 .sources a:hover{text-decoration-color:currentColor}
 .sources:empty{display:none}
 @media(max-width:680px){.card img{aspect-ratio:2}.upcoming{margin-top:32px}}
+@media(min-width:1000px){
+ #cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #cards .card{grid-column:span 3}
+ #cards .software{grid-column:span 2}
+ .software .meta{padding:22px}
+ .software img{aspect-ratio:2}
+}
+@media(min-width:681px) and (max-width:999px){
+ #cards .software:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}
+ #cards .software:last-child img{height:100%;width:100%;aspect-ratio:auto}
+}

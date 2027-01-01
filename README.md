@@ -8,6 +8,9 @@
 | [Unified inference serving](https://aashrithattelli27.github.io/#project/inference) | Follow a multimodal request through vision encoding, prefill and decode. |
 | [Aether RISC-V SoC](https://aashrithattelli27.github.io/#project/aether) | See how a stall, redirect or flush changes the next program counter. |
 | [FPGA CNN accelerator](https://aashrithattelli27.github.io/#project/cnn) | Inspect the inference cycle breakdown and a simulated digit classification. |
+| [ShardCache](https://aashrithattelli27.github.io/#project/cache) | Compare throughput under uniform traffic and a hot key, then inspect tail latency. |
+| [StepVM](https://aashrithattelli27.github.io/#project/stepvm) | Follow a multiplication, addition and store or [debug your own program](https://aashrithattelli27.github.io/stepvm/). |
+| [Equipment Queue](https://aashrithattelli27.github.io/#project/queue) | Follow a return and retry through a single-unit waitlist. |
 
 ## Running locally
 

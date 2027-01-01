@@ -213,6 +213,147 @@ const projects = [
         "https://github.com/AashrithAttelli27/AashrithAttelli27.github.io/blob/main/exhibits.js"
       ]
     ]
+  },
+  {
+    "id": "cache",
+    "title": "ShardCache",
+    "group": "Systems",
+    "status": "Concurrency",
+    "art": "shards",
+    "tags": [
+      "C++17",
+      "Threads",
+      "CMake"
+    ],
+    "summary": "How much does splitting a lock help? Eight workers handled 4.68 million operations per second on uniform traffic, but only 1.33 million when one key dominated.",
+    "role": "Concurrent maps extension · AI-assisted implementation",
+    "lead": "A cache read can also be a write. Each hit moves a key to the front of a recency list. Splitting that list into independent shards lets unrelated requests proceed in parallel.",
+    "links": [
+      [
+        "Source",
+        "https://github.com/AashrithAttelli27/shardcache-cpp"
+      ],
+      [
+        "Reference tests",
+        "https://github.com/AashrithAttelli27/shardcache-cpp/blob/main/tests/cache_test.cpp"
+      ],
+      [
+        "Raw benchmark data",
+        "https://github.com/AashrithAttelli27/shardcache-cpp/blob/main/bench/intel-mac.csv"
+      ]
+    ],
+    "sections": [
+      [
+        "A fair comparison",
+        "The benchmark replays the same seeded requests against one shard and 16 shards. It preloads 4,096 keys, allows 8,192 entries and uses about 90% reads. In the hot workload, 90% of requests target key zero. Each worker issues 100,000 operations."
+      ],
+      [
+        "Why the speedup changes",
+        "A popular key still maps to one lock. With uniform traffic, most workers can update separate lists. Even then, a single worker was faster than eight on this machine. These short operations make coordination expensive."
+      ],
+      [
+        "Eviction and expiration",
+        "Each shard has its own capacity, so a full shard may discard an entry even when another has space. Each timed key has one deadline. Refreshing it removes the previous deadline so an old timeout cannot evict a new value."
+      ],
+      [
+        "Testing the policy",
+        "A manual clock exercises exact expiry boundaries. A slower model checks the results of 50,000 randomized operations. A separate eight-thread stress test exercises overlapping reads, writes and erases."
+      ]
+    ]
+  },
+  {
+    "id": "stepvm",
+    "title": "StepVM",
+    "group": "Developer tools",
+    "status": "Interactive debugger",
+    "art": "bytecode",
+    "tags": [
+      "JavaScript",
+      "Compilers",
+      "Bytecode"
+    ],
+    "summary": "Pause a program inside a loop, inspect its stack, then undo a multiplication or a variable assignment. The debugger runs entirely in the browser.",
+    "role": "Interpreter extension · AI-assisted implementation",
+    "lead": "A compiler turns a tiny integer language into stack instructions. Each instruction remembers its source location and records just enough information to reverse the step.",
+    "links": [
+      [
+        "Launch debugger",
+        "https://aashrithattelli27.github.io/stepvm/"
+      ],
+      [
+        "Compiler and VM",
+        "https://github.com/AashrithAttelli27/stepvm/blob/main/vm.mjs"
+      ],
+      [
+        "Rewind tests",
+        "https://github.com/AashrithAttelli27/stepvm/blob/main/test.mjs"
+      ]
+    ],
+    "sections": [
+      [
+        "Try a breakpoint",
+        "Open Sum of squares in the debugger. Select instruction 008, then press Run twice. The second stop is the beginning of the second loop body. The counter is 2 and the running sum is 1."
+      ],
+      [
+        "What undo remembers",
+        "Multiplication pops two operands and pushes one product. Undo discards the product and restores the original operands in order. An assignment also needs the previous variable binding. A jump only needs its original program counter and any condition it consumed."
+      ],
+      [
+        "Checking every step",
+        "Tests record full states during forward execution, reverse one instruction at a time and compare each restored state. Running the program again must give the same result. The sum of squares example prints 55 after 85 instructions."
+      ],
+      [
+        "Bounds and errors",
+        "The editor accepts 1,024 instructions and retains at most 10,000 steps. Division by zero stops before either operand is removed. A user can inspect the failure and step back."
+      ]
+    ]
+  },
+  {
+    "id": "queue",
+    "title": "Equipment Queue",
+    "group": "Backend systems",
+    "status": "Transactional API",
+    "art": "tickets",
+    "tags": [
+      "Python",
+      "SQLite",
+      "HTTP"
+    ],
+    "summary": "Thirty-two borrowers race for one oscilloscope. One gets it, the rest wait in order, and a repeated return cannot advance the line twice.",
+    "role": "Standalone redesign of a team checkout project · AI-assisted implementation",
+    "lead": "Suppose a borrower returns a scope and the network drops the reply. The server has already handed the scope to the next person. What should happen when the client retries?",
+    "links": [
+      [
+        "Source",
+        "https://github.com/AashrithAttelli27/equipment-queue"
+      ],
+      [
+        "Transaction logic",
+        "https://github.com/AashrithAttelli27/equipment-queue/blob/main/queue_store.py"
+      ],
+      [
+        "Concurrency tests",
+        "https://github.com/AashrithAttelli27/equipment-queue/blob/main/test_queue.py"
+      ]
+    ],
+    "sections": [
+      [
+        "One transaction per command",
+        "The service reserves the SQLite writer before reading available capacity. A return marks the old ticket returned, promotes the first waiter, appends both events and saves the response. All of those changes commit together."
+      ],
+      [
+        "Remember the original result",
+        "Every successful command gets a receipt indexed by a client-supplied key. The same key and request return that receipt. Reusing a key with a different request returns HTTP 409. The current holder can be checked separately."
+      ],
+      [
+        "Force a failure",
+        "One test injects a database failure halfway through a handoff. The original borrower keeps the unit, the next person stays queued and the event history remains unchanged. Another test races 32 connections for one unit, then drains the queue in ticket order."
+      ],
+      [
+        "Deployment boundary",
+        "This is a local demo using fictional borrowers. SQLite serializes writers. A shared deployment would need user authentication, access controls, retention limits and workload testing."
+      ]
+    ]
   }
 ]
 const fixture = {"pixels":[175,176,177,178,179,180,181,182,183,184,185,186,187,188,203,204,205,206,207,208,209,210,211,212,213,214,215,216,231,232,233,234,235,236,237,238,239,240,241,242,243,244,272,273,274,299,300,301,327,328,329,354,355,356,382,383,384,409,410,411,437,438,439,464,465,466,492,493,494,519,520,521,547,548,549,574,575,576,602,603,604,629,630,631,657,658,659],"scores":[-11135,-9958,9313,7864,-40768,-14199,-41318,31007,-16271,-3439]}

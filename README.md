@@ -1,6 +1,6 @@
 # Aashrith Attelli · Engineering portfolio
 
-[Visit the portfolio](https://aashrithattelli27.github.io/) · [Printable résumé](https://aashrithattelli27.github.io/resume.html)
+[Visit the portfolio](https://aashrithattelli27.github.io/) · [Printable resume](https://aashrithattelli27.github.io/resume.html)
 
 | Case study | What to explore |
 | --- | --- |

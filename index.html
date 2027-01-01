@@ -1,59 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A personal engineering notebook about electrical and computer engineering, digital hardware, systems, and software.">
-  <meta name="theme-color" content="#172b35">
-  <title>Engineering Notebook | Hardware, Systems &amp; Software</title>
-  <link rel="stylesheet" href="stylesheet.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aashrith Attelli — Engineering Portfolio</title>
+<meta name="description" content="Electrical and computer engineering projects by Aashrith Attelli at UT Austin. Explore FPGA designs, unified inference serving, parallel solvers and RISC-V hardware.">
+<meta name="theme-color" content="#fafbfd">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="work.js" defer></script>
+<script src="exhibits.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="Engineering Notebook home"><span class="mark" aria-hidden="true">en.</span> Engineering Notebook</a>
-    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#interests">Interests</a><a href="#resources">Resources</a></nav>
-  </header>
-
-  <main id="main">
-    <div id="home" class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Electrical &amp; computer engineering</p>
-        <h1>Curious about<br>how things <em>work.</em></h1>
-        <p class="intro">I study the connections between hardware, systems, and software. This is a small space for the ideas I am exploring along the way.</p>
-        <a class="primary-link" href="#interests">Explore my interests <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="hero-figure">
-        <img src="assets/system-map.svg" alt="An illustrated system connecting digital logic, a processor, memory, and software." width="620" height="520">
-        <figcaption>From a single signal to the whole system.</figcaption>
-      </figure>
-    </div>
-
-    <div id="about" class="content-section about-section">
-      <p class="section-number">01 / A little context</p>
-      <h2>Learning by connecting the pieces.</h2>
-      <p>I am an engineering student interested in understanding what happens beneath the surface: how logic becomes a circuit, how a program uses a processor, and how small design choices affect a complete system.</p>
-      <p>I like working through problems, building small examples, and checking whether the result matches the idea.</p>
-    </div>
-
-    <div id="interests" class="content-section interests-section">
-      <div class="section-heading"><p class="section-number">02 / Areas I explore</p><h2>Three views of the same machine.</h2></div>
-      <div class="interest-grid">
-        <article class="interest-card"><span class="card-index">01</span><h3>Digital hardware</h3><p>Logic, state machines, and the path from a design to working hardware.</p><p class="topic-line">Circuits / RTL / Verification</p></article>
-        <article class="interest-card"><span class="card-index">02</span><h3>Computer systems</h3><p>Processors, memory, and the tradeoffs that shape how efficiently programs run.</p><p class="topic-line">Architecture / Memory / Parallelism</p></article>
-        <article class="interest-card"><span class="card-index">03</span><h3>Software that helps</h3><p>Clear interfaces and dependable programs that turn a useful idea into something people can use.</p><p class="topic-line">Python / C++ / Web development</p></article>
-      </div>
-    </div>
-
-    <div id="resources" class="content-section resources-section">
-      <div><p class="section-number">03 / Keep exploring</p><h2>A few useful starting points.</h2><p>Good documentation makes the next question easier to ask.</p></div>
-      <ul class="resource-list">
-        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">MDN Web Docs <span aria-hidden="true">↗</span></a><span>Learn the foundations of the web.</span></li>
-        <li><a href="https://docs.python.org/3/tutorial/">The Python Tutorial <span aria-hidden="true">↗</span></a><span>Build a stronger programming toolkit.</span></li>
-        <li><a href="https://www.nand2tetris.org/">Nand2Tetris <span aria-hidden="true">↗</span></a><span>Explore a computer from the ground up.</span></li>
-      </ul>
-    </div>
-  </main>
-  <footer class="site-footer"><p>Engineering Notebook</p><p>Made with HTML, CSS, and a little curiosity.</p><a href="#home">Back to top ↑</a></footer>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.1.8-.25.8-.56v-2.2c-3.26.71-3.95-1.38-3.95-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.05 1.8 2.75 1.28 3.42.98.1-.76.41-1.27.75-1.56-2.6-.29-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.22 1.2a11.2 11.2 0 0 1 5.87 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.76.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.07.8 2.16v3.24c0 .31.21.67.8.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4.25 9h3.3v10.5h-3.3ZM5.9 3.8a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8ZM10 9v10.5h3.25v-5.2c0-3.4 3.86-3.6 3.86 0v5.2h3.27v-6.2c0-5.9-5.8-5.17-7.2-3.01V9Z"/></symbol>
+</svg>
+<header class="wrap">
+<a class="logo" href="#home" aria-label="Aashrith Attelli home"><img src="mark.svg" width="50" height="32" alt=""></a>
+<nav><a href="#projects">Projects</a><a href="#about">About</a><a href="resume.html" class="resume"><svg aria-hidden="true"><use href="#file"/></svg>Résumé</a></nav>
+</header>
+<main class="wrap">
+<section class="hero" id="home">
+<div class="copy">
+<p class="eyebrow"><i></i> Electrical &amp; Computer Engineering</p>
+<h1>Aashrith Attelli<span>.</span></h1>
+<p class="intro">I study <strong>unified inference serving</strong> at UT Austin. I also build parallel solvers and design processor and accelerator hardware.</p>
+<div class="links"><a href="https://github.com/AashrithAttelli27" class="button"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/aashrith-attelli/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a></div>
+</div>
+<div class="diagram"><img src="art/chip.webp" width="690" height="445" fetchpriority="high" alt="Exploded technical illustration of a processor package, substrate and pin array"></div>
+</section>
+<section id="projects" aria-labelledby="heading">
+<h2 id="heading">Selected work</h2>
+<div id="cards">
+<a class="card" href="#project/fem" aria-haspopup="dialog">
+<img src="art/mesh.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
+<div class="meta"><div class="category">Team project</div><h3>Sparse FEM Solver</h3><p>I implemented the CPU solver and benchmark harness. On a 2.9-million-row system, median solve time dropped from 1,166 s on one thread to 109 s on 64.</p><div class="tags"><span>C++</span><span>OpenMP</span><span>CUDA</span></div></div>
+</a>
+<a class="card" href="#project/inference" aria-haspopup="dialog">
+<img src="art/wave.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
+<div class="meta"><div class="category">Ongoing research</div><h3>Unified Inference Serving</h3><p>I study how to allocate compute across AI workloads. My current experiments trace multimodal models on NVIDIA GPUs.</p><div class="tags"><span>Python</span><span>NVIDIA Nsight</span><span>NVML</span></div></div>
+</a>
+<a class="card" href="#project/aether" aria-haspopup="dialog">
+<img src="art/cpu.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
+<div class="meta"><div class="category">In progress</div><h3>Aether RISC-V SoC</h3><p>I built the fetch and RV64IM decode logic and an AXI4 interface. See how the program counter handles a redirect during a stall.</p><div class="tags"><span>SystemVerilog</span><span>cocotb</span><span>AXI4</span></div></div>
+</a>
+<a class="card" href="#project/cnn" aria-haspopup="dialog">
+<img src="art/array.webp" alt="" width="760" height="400" loading="lazy" decoding="async">
+<div class="meta"><div class="category">Hardware project</div><h3>FPGA CNN Accelerator</h3><p>I built a digit classifier on a Basys 3 FPGA. Loading inputs took 80% of the inference cycles, even with 64 multiply-accumulate units working in parallel.</p><div class="tags"><span>Verilog</span><span>FPGA</span><span>Python</span></div></div>
+</a>
+</div>
+<noscript><p>Enable JavaScript for the interactive case studies, or <a class="textlink" href="resume.html">read the résumé</a>.</p></noscript>
+<aside class="upcoming" id="custom-os"><div class="category">Planned project</div>
+<h3>Custom Operating System</h3>
+<p>I’m planning an independent kernel project. My first goal is a reproducible boot in an emulator, with serial output and an automated smoke test. Implementation hasn’t started.</p></aside>
+</section>
+<section id="about">
+<h2>About me</h2>
+<div><p>I’m studying electrical and computer engineering at The University of Texas at Austin, graduating in May 2028. I like following a performance problem across layers, from the instructions a processor decodes to the work a GPU has to schedule.</p>
+<p>At UT’s Systems &amp; Machine Learning Lab, I research unified inference serving. I’m currently profiling multimodal models on GPUs. At Dell, I built embedded firmware and a serial interface that translated high-level commands into motor control for a robotic dog assistant.</p>
+<a class="textlink" href="https://www.linkedin.com/in/aashrith-attelli/">Connect on LinkedIn</a></div>
+</section>
+</main>
+<footer class="wrap"><span>Aashrith Attelli</span><a href="#home">Back to top</a></footer>
+<dialog aria-labelledby="detail-title"><div class="bar"><span id="category"></span><button class="close" aria-label="Close project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+<article></article></dialog>
 </body>
 </html>

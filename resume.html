@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aashrith Attelli — Résumé</title>
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#101827;margin:0 auto;max-width:850px;padding:30px 5%;box-sizing:content-box}nav,header,section h3{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px}button{font:inherit;color:white;background:#2056df;border:0;border-radius:7px;padding:9px 15px;cursor:pointer}a{color:#154cca;text-decoration:none}a:hover{text-decoration:underline}h1{letter-spacing:-.05em;font-size:2.4em;margin:0}header{margin:30px 0 4px}header span,time{font-size:.9em;font-weight:400;color:#46546a}h2{font-size:.85em;letter-spacing:.12em;text-transform:uppercase;color:#2056df;border-bottom:1px solid #bdc7d9;padding-bottom:4px;margin:1.6em 0 .6em}h3{font-size:1.04em;margin:.72em 0 .15em;line-height:1.25}p{margin:.2em 0}p,li{color:#36445a}ul{margin:.25em 0 .6em;padding-left:1.3em}li+li{margin-top:.22em}footer{margin-top:2em}small{font-size:.88em;font-weight:400}section h3 a{color:inherit}@page{size:letter;margin:.55in .6in}@media print{body{padding:0;font:10.5pt/1.28 Arial,sans-serif}header{margin:0}h2{margin-top:1em}nav,footer{display:none}a{color:inherit}}
+</style>
+</head>
+<body>
+<nav><a href="./">Portfolio</a><button onclick="window.print()">Print or save PDF</button></nav>
+<header><h1>Aashrith Attelli</h1><span>Austin, Texas</span></header>
+<a href="https://github.com/AashrithAttelli27">github.com/AashrithAttelli27</a> · <a href="https://www.linkedin.com/in/aashrith-attelli/">linkedin.com/in/aashrith-attelli</a>
+<section><h2>Education</h2>
+<h3>The University of Texas at Austin <time>Expected May 2028</time></h3><p>B.S. in Electrical and Computer Engineering</p>
+</section>
+<section><h2>Experience</h2>
+<h3>UT Systems &amp; Machine Learning Lab <time>January 2026 – Present</time></h3>
+<p><b>Undergraduate Researcher</b> · <a href="./#project/inference">Unified Inference Serving</a></p>
+<ul><li>Study unified inference serving across multimodal, retrieval-augmented, mixture-of-experts and agentic workloads, with a current focus on GPU profiling for multimodal models.</li><li>Deployed and instrumented ModServe and Cornserve on a four-A100 server, building trace replay and per-process telemetry for multimodal inference experiments.</li>
+<li>Aligned Nsight Compute metrics with Nsight Systems traces to study vision encoding, prefill and decode. Collected GPU board power with NVML in separate runs.</li></ul>
+<h3>Dell Technologies <time>February – April 2024</time></h3>
+<p><b>Embedded Software Engineering Intern</b></p>
+<ul><li>Built Arduino firmware for PWM motor control and a serial interface to translate high-level commands from a Raspberry Pi into movement for a robotic dog assistant.</li><li>Implemented object detection and history-based caching for socket communication.</li></ul></section>
+<section><h2>Selected projects</h2>
+<h3><a href="./#project/cnn">FPGA CNN Accelerator</a> <small>Verilog, Python, FPGA</small></h3>
+<ul><li>Reused one 8×8 array across convolution and classification layers. Verified fixed-point results against an integer model and identified input gathering as 62,400 of 78,323 simulated inference cycles.</li></ul>
+<h3><a href="./#project/fem">Sparse FEM Solver</a> <small>C++, OpenMP, CUDA</small></h3>
+<ul><li>Implemented CPU conjugate-gradient and Jacobi-preconditioned solvers with independent residual checks. Built benchmark tooling for a four-person team comparing serial, OpenMP and GPU solves.</li><li>Measured five-run median solve times of 1,166.34 s serial and 109.19 s with 64 OpenMP threads on Bump_2911 in original order, excluding setup and verification.</li></ul>
+<h3><a href="./#project/aether">Aether RISC-V SoC · In progress</a> <small>SystemVerilog, cocotb</small></h3>
+<ul><li>Developed the AXI4 interface, program counter control and RV64IM decoder. Verified eight fetch scenarios and nine decode test groups with Verilator and cocotb.</li></ul></section>
+<section><h2>Skills</h2>
+<p><b>Languages</b> · C, C++, Python, CUDA, SystemVerilog, Verilog, Java, ARM Assembly</p>
+<p><b>Tools</b> · Linux, Git, Docker, OpenMP, Nsight Compute, Nsight Systems, NVML, Verilator, cocotb, KiCad</p></section>
+<footer><a href="./#projects">Explore selected work</a></footer>
+</body></html>

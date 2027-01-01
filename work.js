@@ -106,7 +106,17 @@ const projects = [
         "Which phases benefit from sharing a GPU, and when does interference outweigh the benefit? I want to compare placement policies using the same model, request trace and latency target before drawing conclusions about the serving system."
       ]
     ],
-    "role": "UT Austin Systems & Machine Learning Lab · Undergraduate researcher"
+    "role": "UT Austin Systems & Machine Learning Lab · Undergraduate researcher",
+    "links": [
+      [
+        "Profiling script",
+        "https://github.com/mllm-energy/subphase-profiling/blob/c18b9b83bcba7b5342cc7e051bf63c31d7657572/NCU-Profiling-Guide/profile_suite.py"
+      ],
+      [
+        "Nsight Compute guide",
+        "https://github.com/mllm-energy/subphase-profiling/blob/c18b9b83bcba7b5342cc7e051bf63c31d7657572/NCU-Profiling-Guide/readme.md"
+      ]
+    ]
   },
   {
     "id": "aether",
